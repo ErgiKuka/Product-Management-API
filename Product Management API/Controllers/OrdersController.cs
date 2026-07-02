@@ -11,6 +11,11 @@ namespace Product_Management_API.Controllers
     {
         private readonly IOrdersService _ordersService;
 
+        public OrdersController(IOrdersService ordersService)
+        {
+            _ordersService = ordersService;
+        }
+
         [HttpGet]
         public async Task<IActionResult> GetAllOrders([FromQuery] int? customerId)
         {
@@ -18,10 +23,12 @@ namespace Product_Management_API.Controllers
             return Ok(orders);
         }
 
-        [HttpGet("id")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetOrderById(int id)
         {
             var order = await _ordersService.GetOrderByIdAsync(id);
+
+
             return Ok(order);
         }
 

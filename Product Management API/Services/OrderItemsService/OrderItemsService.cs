@@ -34,19 +34,20 @@ namespace Product_Management_API.Services.OrderItemsService
                 throw new KeyNotFoundException($"Product with ID {dto.ProductId} not found.");
             }
 
-            var orderItem = new OrderItemsCreateDto
+            var orderItem = new OrderItems
             {
                 OrderId = dto.OrderId,
                 ProductId = dto.ProductId,
+                ProductName = product.ProductName,
                 Quantity = dto.Quantity,
-                UnitPrice = product.Price
+                UnitPrice = product.Price,
             };
 
             decimal totalAmmount = orderItem.Quantity * orderItem.UnitPrice;
 
             order.TotalAmount += totalAmmount;
 
-            await _unitOfWork.OrderItems.AddOrderAsync(_mapper.Map<OrderItems>(orderItem));
+            await _unitOfWork.OrderItems.AddOrderAsync(orderItem);
             _logger.LogInformation("OrderItem added to Order with ID {dto.OrderId}.", dto.OrderId);
             _unitOfWork.Orders.UpdateOrder(order);
             _logger.LogInformation("Order with ID {dto.OrderId} updated with new total amount: {order.TotalAmount}.", dto.OrderId ,order.TotalAmount);
@@ -74,18 +75,15 @@ namespace Product_Management_API.Services.OrderItemsService
                 throw new KeyNotFoundException($"OrderItem with ID {id} not found.");
             }
             _logger.LogInformation("OrderItem with ID {id} retrieved successfully.", id);
-            return await _mapper.Map<Task<OrderItemsResponseDto>>(orderItem);
+            return _mapper.Map<OrderItemsResponseDto>(orderItem);
         }
 
         public async Task<IEnumerable<OrderItemsResponseDto>> GetOrderItemsAsync()
         {
             var orderItems = await _unitOfWork.OrderItems.GetAllOrdersAsync();
-            if (orderItems == null || !orderItems.Any())
-            {
-                throw new KeyNotFoundException("No OrderItems found.");
-            }
-            _logger.LogInformation("OrderItems retrieved successfully.");
-            return await _mapper.Map<Task<IEnumerable<OrderItemsResponseDto>>>(orderItems);
+            _logger.LogInformation("Retrived {OrderItems} from database.", orderItems.Count());
+
+            return _mapper.Map<IEnumerable<OrderItemsResponseDto>>(orderItems).ToList();
         }
 
         public async Task UpdateOrderItemAsync(int id, OrderItemsUpdateDto dto)

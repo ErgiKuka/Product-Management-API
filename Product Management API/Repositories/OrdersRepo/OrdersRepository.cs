@@ -20,7 +20,8 @@ namespace Product_Management_API.Repositories.OrdersRepo
 
         public async Task<IEnumerable<Orders>> GetOrdersByCustomerIdAsync(int customerId)
         {
-            return await _context.Orders.Where(o => o.CustomerId == customerId).ToListAsync();
+            return await _context.Orders.Where(o => o.CustomerId == customerId)
+                                        .ToListAsync();
         }
         public void DeleteOrder(Orders orders)
         {
@@ -29,14 +30,14 @@ namespace Product_Management_API.Repositories.OrdersRepo
 
         public async Task<IEnumerable<Orders>> GetAllOrdersAsync(int? customerId)
         {
-            var query = _context.Customers.Include(p => p.CustomerId).AsQueryable();
+            var query = _context.Orders.Include(p => p.Customer).AsQueryable();
 
             if (customerId.HasValue)
             {
                 query = query.Where(p => p.CustomerId == customerId.Value);
             }
 
-            return await _context.Orders.ToListAsync();
+            return await query.ToListAsync();
         }
 
         public async Task<Orders> GetOrderByIdAsync(int ordersId)

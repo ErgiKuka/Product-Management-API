@@ -11,6 +11,11 @@ namespace Product_Management_API.Controllers
     {
         private readonly IOrderItemsService _orderItemsService;
 
+        public OrderItemsController(IOrderItemsService orderItemsService)
+        {
+            _orderItemsService = orderItemsService;
+        }
+
         [HttpGet]
         public async Task<IActionResult> GetAllOrderItems()
         {
@@ -18,7 +23,7 @@ namespace Product_Management_API.Controllers
             return Ok(orderItems);
         }
 
-        [HttpGet("id")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetOrderItemById(int id)
         {
             var orderItem = await _orderItemsService.GetOrderItemByIdAsync(id);
@@ -32,14 +37,14 @@ namespace Product_Management_API.Controllers
             return CreatedAtAction(nameof(GetOrderItemById), new { id = createdOrderItem.OrderItemId }, createdOrderItem);
         }
 
-        [HttpPut("id")]
+        [HttpPut("{id}")]
         public async Task<IActionResult> UpdateOrderItem(int id, [FromBody] OrderItemsUpdateDto dto)
         {
             await _orderItemsService.UpdateOrderItemAsync(id, dto);
             return NoContent();
         }
 
-        [HttpDelete("id")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteOrderItem(int id)
         {
             await _orderItemsService.DeleteOrderItemAsync(id);

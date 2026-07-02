@@ -7,10 +7,12 @@ namespace Product_Management_API.Repositories.OrderItemsRepo
     public class OrderItemsRepository : IOrderItemsRepository
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<OrderItemsRepository> _logger;
 
-        public OrderItemsRepository(AppDbContext context)
+        public OrderItemsRepository(AppDbContext context, ILogger<OrderItemsRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
         public async Task AddOrderAsync(OrderItems oi)
         {

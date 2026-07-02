@@ -95,6 +95,10 @@ namespace Product_Management_API.Migrations
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
@@ -124,9 +128,6 @@ namespace Product_Management_API.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("OrderItemsOrderItemId")
-                        .HasColumnType("int");
-
                     b.Property<string>("OrderStatus")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -143,8 +144,6 @@ namespace Product_Management_API.Migrations
                     b.HasKey("OrderId");
 
                     b.HasIndex("CustomerId");
-
-                    b.HasIndex("OrderItemsOrderItemId");
 
                     b.ToTable("Orders", (string)null);
                 });
@@ -167,9 +166,6 @@ namespace Product_Management_API.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
-                    b.Property<int?>("OrderItemsOrderItemId")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
@@ -188,14 +184,12 @@ namespace Product_Management_API.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.HasIndex("OrderItemsOrderItemId");
-
                     b.ToTable("Product", (string)null);
                 });
 
             modelBuilder.Entity("Product_Management_API.Data.Entities.OrderItems", b =>
                 {
-                    b.HasOne("Product_Management_API.Data.Entities.Orders", "orders")
+                    b.HasOne("Product_Management_API.Data.Entities.Orders", "Orders")
                         .WithMany("OrderItems")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -207,9 +201,9 @@ namespace Product_Management_API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Product");
+                    b.Navigation("Orders");
 
-                    b.Navigation("orders");
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Product_Management_API.Data.Entities.Orders", b =>
@@ -219,10 +213,6 @@ namespace Product_Management_API.Migrations
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("Product_Management_API.Data.Entities.OrderItems", null)
-                        .WithMany("Orders")
-                        .HasForeignKey("OrderItemsOrderItemId");
 
                     b.Navigation("Customer");
                 });
@@ -235,10 +225,6 @@ namespace Product_Management_API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Product_Management_API.Data.Entities.OrderItems", null)
-                        .WithMany("Products")
-                        .HasForeignKey("OrderItemsOrderItemId");
-
                     b.Navigation("Category");
                 });
 
@@ -250,13 +236,6 @@ namespace Product_Management_API.Migrations
             modelBuilder.Entity("Product_Management_API.Data.Entities.Customer", b =>
                 {
                     b.Navigation("Orders");
-                });
-
-            modelBuilder.Entity("Product_Management_API.Data.Entities.OrderItems", b =>
-                {
-                    b.Navigation("Orders");
-
-                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("Product_Management_API.Data.Entities.Orders", b =>

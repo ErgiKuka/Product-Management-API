@@ -7,6 +7,6 @@ namespace Product_Management_API.DTO.Orders
         public int CustomerId { get; set; }
         public string ShippingAddress { get; set; }
 
-        public ICollection<OrderItemsCreateDto> OrderItems { get; set; } = new List<OrderItemsCreateDto>();
+        //public ICollection<OrderItemsCreateDto> OrderItems { get; set; } = new List<OrderItemsCreateDto>();
     }
 }
