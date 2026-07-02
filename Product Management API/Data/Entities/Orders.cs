@@ -38,7 +38,7 @@ namespace Product_Management_API.Data.Entities
                   .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasMany(o => o.OrderItems)
-                  .WithOne(oi => oi.orders)
+                  .WithOne(oi => oi.Orders)
                   .HasForeignKey(oi => oi.OrderId)
                   .OnDelete(DeleteBehavior.Cascade);
         }

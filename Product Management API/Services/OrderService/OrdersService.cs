@@ -22,17 +22,18 @@ namespace Product_Management_API.Services.OrderService
         public async Task<OrdersResponseDto> CreateOrderAsync(OrdersCreateDto dto)
         {
             var order = await _unitOfWork.Orders.GetOrderByIdAsync(dto.CustomerId);
-            if (order != null)
+            if (order == null)
             {
-                throw new KeyNotFoundException($"Order with ID {dto.CustomerId} already exists.");
+                throw new KeyNotFoundException($"Customer with ID {dto.CustomerId} does not exist.");
             }
+
 
             var orderItem = new Orders
             {
                 CustomerId = dto.CustomerId,
                 ShippingAddress = dto.ShippingAddress,
                 OrderDate = DateTime.UtcNow,
-                TotalAmount = dto.OrderItems.Sum(item => item.Quantity * item.UnitPrice),
+                TotalAmount = 0,
                 OrderStatus = "Pending"
             };
 
@@ -59,10 +60,6 @@ namespace Product_Management_API.Services.OrderService
         public async Task<IEnumerable<OrdersResponseDto>> GetAllOrdersAsync(int? customerId)
         {
             var orders = await _unitOfWork.Orders.GetAllOrdersAsync(customerId);
-            if (orders == null)
-            {
-                throw new KeyNotFoundException("No orders found.");
-            }
 
             _logger.LogInformation("Retrieved {count} orders successfully for customer {customerId}", orders.Count(), customerId);
 

@@ -10,11 +10,12 @@ namespace Product_Management_API.Data.Entities
         public int ProductId { get; set; }
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
-        public Orders orders { get; set; }
+        public string ProductName { get; set; }
+        public Orders Orders { get; set; }
         public Product Product { get; set; }
 
-        public ICollection<Orders> Orders { get; set; } = new List<Orders>();
-        public ICollection<Product> Products { get; set; } = new List<Product>();
+        //public ICollection<Orders> Order { get; set; } = new List<Orders>();
+        //public ICollection<Product> Products { get; set; } = new List<Product>();
 
         internal static void ConfigureForDb(EntityTypeBuilder<OrderItems> entity)
         {
@@ -28,7 +29,7 @@ namespace Product_Management_API.Data.Entities
                   .HasColumnType("decimal(18,2)")
                   .IsRequired();
 
-            entity.HasOne(oi => oi.orders)
+            entity.HasOne(oi => oi.Orders)
                   .WithMany(o => o.OrderItems)
                   .HasForeignKey(oi => oi.OrderId)
                   .OnDelete(DeleteBehavior.Cascade);
