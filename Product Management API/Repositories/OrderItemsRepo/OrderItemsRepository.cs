@@ -26,7 +26,9 @@ namespace Product_Management_API.Repositories.OrderItemsRepo
 
         public async Task<IEnumerable<OrderItems>> GetAllOrdersAsync()
         {
-            return await _context.OrderItems.ToListAsync();
+            var query = _context.OrderItems.Include(p => p.Orders).Include(p => p.Product).AsQueryable();
+
+            return await query.ToListAsync();
         }
 
         public async Task<OrderItems> GetOrderByIdAsync(int orderItemsId)
