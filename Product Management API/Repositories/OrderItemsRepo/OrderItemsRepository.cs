@@ -37,6 +37,7 @@ namespace Product_Management_API.Repositories.OrderItemsRepo
         {
             return await _context.OrderItems.Include(p => p.Orders)
                                             .Include(p => p.Product)
+                                            .ThenInclude(p => p.OrderItems)
                                             .FirstOrDefaultAsync(oi => oi.OrderItemId == orderItemsId);
         }
 

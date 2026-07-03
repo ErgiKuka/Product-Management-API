@@ -58,7 +58,31 @@ namespace Product_Management_API.Services.ProductServ
                 throw new KeyNotFoundException($"Product with ID {id} does not exist.");
             }
 
+
+            _logger.LogInformation("Deleting product with ID {ProductId}.", id);
+            List<OrderItems> orderItems = await _unitOfWork.Orders.GetOrderItemsByProductIdAsync(id);
+            _logger.LogInformation("Retrieved OrderItems for product with ID {ProductId}.", id);
+
+
+            foreach (var item in orderItems)
+            {
+                if(item != null)
+                {
+                    decimal ammountToRemove = item.UnitPrice * item.Quantity;
+
+                    _logger.LogInformation("{Ammount} is being removed from order with id {id}", ammountToRemove, item.OrderId);
+                    item.Orders.TotalAmount -= ammountToRemove;
+
+                    _unitOfWork.Orders.UpdateOrder(item.Orders);
+
+                }
+            }
+
+            _logger.LogInformation("Removing Product with id {Id} from {orderitems} OrderItems", product.ProductId, orderItems.Count());
+            foreach (var item in orderItems)
+            {
             _unitOfWork.Product.Delete(product);
+            }
 
             await _unitOfWork.CompleteAsync();
             _logger.LogInformation("Product with ID {ProductId} deleted successfully.", id);

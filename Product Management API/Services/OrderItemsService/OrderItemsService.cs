@@ -22,14 +22,14 @@ namespace Product_Management_API.Services.OrderItemsService
 
         public async Task<OrderItemsResponseDto> AddItemToOrderAsync(OrderItemsCreateDto dto)
         {
-           Orders? order =await _unitOfWork.Orders.GetOrderByIdAsync(dto.OrderId);
+            Orders? order = await _unitOfWork.Orders.GetOrderByIdAsync(dto.OrderId);
             if (order == null)
             {
                 _logger.LogWarning("Order with ID {dto.OrderId} not found.", dto.OrderId);
                 throw new KeyNotFoundException($"Order with ID {dto.OrderId} not found.");
             }
 
-           Product? product = await _unitOfWork.Product.GetByIdAsync(dto.ProductId);
+            Product? product = await _unitOfWork.Product.GetByIdAsync(dto.ProductId);
             if (product == null)
             {
                 _logger.LogWarning("Product with ID {dto.ProductId} not found.", dto.ProductId);
@@ -61,7 +61,7 @@ namespace Product_Management_API.Services.OrderItemsService
                 _logger.LogWarning("OrderItem with ID {id} not found for deletion.", id);
                 throw new KeyNotFoundException($"OrderItem with ID {id} not found.");
             }
-             _unitOfWork.OrderItems.DeleteOrderItems(orderid);
+            _unitOfWork.OrderItems.DeleteOrderItems(orderid);
             await _unitOfWork.CompleteAsync();
             _logger.LogInformation("OrderItem with ID {id} has been deleted.", id);
         }
