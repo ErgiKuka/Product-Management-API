@@ -25,7 +25,8 @@ namespace Product_Management_API.Repositories.CustomerRepo
 
         public async Task<IEnumerable<Customer>> GetAllCustomersAsync()
         {
-           return await _context.Customers.ToListAsync();
+           return await _context.Customers.Include(o => o.Orders)
+                                           .ToListAsync();
         }
 
         public async Task<Customer?> GetByIdAsync(int id)
