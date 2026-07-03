@@ -30,7 +30,9 @@ namespace Product_Management_API.Repositories.OrdersRepo
 
         public async Task<IEnumerable<Orders>> GetAllOrdersAsync(int? customerId)
         {
-            var query = _context.Orders.Include(p => p.Customer).AsQueryable();
+            var query = _context.Orders.Include(p => p.Customer)
+                                        .Include(p => p.OrderItems)
+                                        .AsQueryable();
 
             if (customerId.HasValue)
             {
@@ -42,7 +44,9 @@ namespace Product_Management_API.Repositories.OrdersRepo
 
         public async Task<Orders> GetOrderByIdAsync(int ordersId)
         {
-            return await _context.Orders.FirstOrDefaultAsync(o => o.OrderId == ordersId);
+            return await _context.Orders.Include(o => o.Customer)
+                                        .Include(o => o.OrderItems)
+                                        .FirstOrDefaultAsync(o => o.OrderId == ordersId);
         }
 
         public void UpdateOrder(Orders orders)

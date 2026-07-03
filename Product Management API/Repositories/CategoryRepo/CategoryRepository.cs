@@ -31,7 +31,8 @@ namespace Product_Management_API.Repositories.CategoryRepo
 
         public async Task<Category?> GetByIdAsync(int id)
         {
-            return await _context.Categories.FirstOrDefaultAsync(c => c.CategoryId == id);
+            return await _context.Categories.Include(c => c.Products)
+                                            .FirstOrDefaultAsync(c => c.CategoryId == id);
         }
 
         public void Update(Category category)

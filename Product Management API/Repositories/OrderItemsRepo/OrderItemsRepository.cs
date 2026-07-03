@@ -26,14 +26,18 @@ namespace Product_Management_API.Repositories.OrderItemsRepo
 
         public async Task<IEnumerable<OrderItems>> GetAllOrdersAsync()
         {
-            var query = _context.OrderItems.Include(p => p.Orders).Include(p => p.Product).AsQueryable();
+            var query = _context.OrderItems.Include(p => p.Orders)
+                                           .Include(p => p.Product)
+                                           .AsQueryable();
 
             return await query.ToListAsync();
         }
 
         public async Task<OrderItems> GetOrderByIdAsync(int orderItemsId)
         {
-            return await _context.OrderItems.FirstOrDefaultAsync(oi => oi.OrderItemId == orderItemsId);
+            return await _context.OrderItems.Include(p => p.Orders)
+                                            .Include(p => p.Product)
+                                            .FirstOrDefaultAsync(oi => oi.OrderItemId == orderItemsId);
         }
 
         public void UpdateOrder(OrderItems oi)
