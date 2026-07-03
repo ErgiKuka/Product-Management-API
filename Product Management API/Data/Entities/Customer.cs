@@ -10,7 +10,7 @@ namespace Product_Management_API.Data.Entities
         public string LastName { get; set; }
         public string Email { get; set; }
         public string Address { get; set; }
-        public string? PhoneNumber { get; set; }
+        public string PhoneNumber { get; set; }
         public ICollection<Orders> Orders { get; set; } = new List<Orders>();
 
         internal static void ConfigureForDb(EntityTypeBuilder<Customer> entity)
@@ -36,7 +36,8 @@ namespace Product_Management_API.Data.Entities
                   .IsRequired();
 
             entity.Property(c => c.PhoneNumber)
-                  .HasMaxLength(15);
+                  .HasMaxLength(15)
+                  .IsRequired();
         }
     }
 }
