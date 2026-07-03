@@ -32,6 +32,7 @@ namespace Product_Management_API.Repositories.OrdersRepo
         {
             var query = _context.Orders.Include(p => p.Customer)
                                         .Include(p => p.OrderItems)
+                                        .ThenInclude(oi => oi.Product)
                                         .AsQueryable();
 
             if (customerId.HasValue)
@@ -46,6 +47,7 @@ namespace Product_Management_API.Repositories.OrdersRepo
         {
             return await _context.Orders.Include(o => o.Customer)
                                         .Include(o => o.OrderItems)
+                                        .ThenInclude(oi => oi.Product)
                                         .FirstOrDefaultAsync(o => o.OrderId == ordersId);
         }
 
