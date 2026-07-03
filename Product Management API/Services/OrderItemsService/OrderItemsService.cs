@@ -45,7 +45,7 @@ namespace Product_Management_API.Services.OrderItemsService
                 UnitPrice = product.Price,
             };
 
-            await _unitOfWork.OrderItems.AddOrderAsync(orderItem);
+            await _unitOfWork.OrderItems.AddOrderItemsAsync(orderItem);
             _logger.LogInformation("OrderItem added to Order with ID {dto.OrderId}.", dto.OrderId);
             CalculateTotalAmmount(dto.OrderId);
             _logger.LogInformation("Total amount for Order with ID {dto.OrderId} recalculated.", dto.OrderId);
@@ -55,20 +55,20 @@ namespace Product_Management_API.Services.OrderItemsService
 
         public async Task DeleteOrderItemAsync(int id)
         {
-            var orderid = await _unitOfWork.OrderItems.GetOrderByIdAsync(id);
+            var orderid = await _unitOfWork.OrderItems.GetOrderItemsByIdAsync(id);
             if (orderid == null)
             {
                 _logger.LogWarning("OrderItem with ID {id} not found for deletion.", id);
                 throw new KeyNotFoundException($"OrderItem with ID {id} not found.");
             }
-             _unitOfWork.OrderItems.DeleteOrder(orderid);
+             _unitOfWork.OrderItems.DeleteOrderItems(orderid);
             await _unitOfWork.CompleteAsync();
             _logger.LogInformation("OrderItem with ID {id} has been deleted.", id);
         }
 
         public async Task<OrderItemsResponseDto> GetOrderItemByIdAsync(int id)
         {
-            var orderItem = await _unitOfWork.OrderItems.GetOrderByIdAsync(id);
+            var orderItem = await _unitOfWork.OrderItems.GetOrderItemsByIdAsync(id);
             if (orderItem == null)
             {
                 _logger.LogWarning("OrderItem with ID {id} not found.", id);
@@ -80,7 +80,7 @@ namespace Product_Management_API.Services.OrderItemsService
 
         public async Task<IEnumerable<OrderItemsResponseDto>> GetOrderItemsAsync()
         {
-            var orderItems = await _unitOfWork.OrderItems.GetAllOrdersAsync();
+            var orderItems = await _unitOfWork.OrderItems.GetAllOrderItemsAsync();
             _logger.LogInformation("Retrived {OrderItems} from database.", orderItems.Count());
 
             return _mapper.Map<IEnumerable<OrderItemsResponseDto>>(orderItems).ToList();
@@ -88,7 +88,7 @@ namespace Product_Management_API.Services.OrderItemsService
 
         public async Task UpdateOrderItemAsync(int id, OrderItemsUpdateDto dto)
         {
-            var orderItem = await _unitOfWork.OrderItems.GetOrderByIdAsync(id);
+            var orderItem = await _unitOfWork.OrderItems.GetOrderItemsByIdAsync(id);
             if (orderItem == null)
             {
                 _logger.LogWarning("OrderItem with ID {id} not found for update.", id);
@@ -101,7 +101,7 @@ namespace Product_Management_API.Services.OrderItemsService
             _logger.LogInformation("OrderItem with ID {id} updated with new values.", id);
             CalculateTotalAmmount(dto.OrderId);
             _logger.LogInformation("Total amount for Order with ID {dto.OrderId} recalculated after update.", dto.OrderId);
-            _unitOfWork.OrderItems.UpdateOrder(orderItem);
+            _unitOfWork.OrderItems.UpdateOrderItems(orderItem);
             _logger.LogInformation("Total amount for Order with ID {dto.OrderId} recalculated after update.", dto.OrderId);
             await _unitOfWork.CompleteAsync();
             _logger.LogInformation("OrderItem with ID {id} updated successfully.", id);
