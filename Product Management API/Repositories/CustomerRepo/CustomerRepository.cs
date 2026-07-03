@@ -30,7 +30,8 @@ namespace Product_Management_API.Repositories.CustomerRepo
 
         public async Task<Customer?> GetByIdAsync(int id)
         {
-            return await _context.Customers.FirstOrDefaultAsync(c => c.CustomerId == id);
+            return await _context.Customers.Include(c => c.Orders)
+                                          .FirstOrDefaultAsync(c => c.CustomerId == id);
         }
 
         public void Update(Customer customer)

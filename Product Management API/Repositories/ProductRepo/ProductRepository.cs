@@ -15,7 +15,8 @@ namespace Product_Management_API.Repositories.ProductRepo
 
         public async Task<IEnumerable<Product>> GetAllProductsAsync(int? categoryid)
         {
-            var query = _context.Products.Include(p => p.Category).AsQueryable();
+            var query = _context.Products.Include(p => p.Category)
+                                            .AsQueryable();
 
             if (categoryid.HasValue)
             {
@@ -27,7 +28,8 @@ namespace Product_Management_API.Repositories.ProductRepo
 
         public async Task<IEnumerable<Product>> GetProductsByCategoryAsync(int categoryId)
         {
-            return await _context.Products.Where(p => p.CategoryId == categoryId)
+            return await _context.Products.Include(c => c.Category)
+                                          .Where(p => p.CategoryId == categoryId)
                                           .ToListAsync();
         }
 
@@ -44,6 +46,7 @@ namespace Product_Management_API.Repositories.ProductRepo
         public async Task<Product?> GetByIdAsync(int id)
         {
             return await _context.Products.Include(p => p.Category)
+                                            .Include(p => p.OrderItems)
                                            .FirstOrDefaultAsync(p => p.ProductId == id);
         }
 
