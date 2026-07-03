@@ -25,6 +25,7 @@ namespace Product_Management_API.Services.ProductServ
             var category =  await _unitOfWork.Category.GetByIdAsync(dto.CategoryId);
             if (category == null)
             {
+                _logger.LogWarning("Attempted to create product for non-existent category with ID {CategoryId}.", dto.CategoryId);
                 throw new KeyNotFoundException($"Category with ID {dto.CategoryId} does not exist.");
             }
 
@@ -53,6 +54,7 @@ namespace Product_Management_API.Services.ProductServ
             var product = await _unitOfWork.Product.GetByIdAsync(id);
             if (product == null)
             {
+                _logger.LogWarning("Attempted to delete non-existent product with ID {ProductId}.", id);
                 throw new KeyNotFoundException($"Product with ID {id} does not exist.");
             }
 
@@ -77,6 +79,7 @@ namespace Product_Management_API.Services.ProductServ
             var product = await _unitOfWork.Product.GetByIdAsync(id);
             if (product == null)
             {
+                _logger.LogWarning("Attempted to retrieve non-existent product with ID {ProductId}.", id);  
                 throw new KeyNotFoundException($"Product with ID {id} does not exist.");
             }
             _logger.LogInformation("Retrieved product with ID {id} from the database.", id);
@@ -90,12 +93,14 @@ namespace Product_Management_API.Services.ProductServ
 
             if (product == null)
             {
+                _logger.LogWarning("Attempted to update non-existent product with ID {ProductId}.", id);
                 throw new KeyNotFoundException($"Product with ID {id} does not exist.");
             }
 
             var category = await _unitOfWork.Category.GetByIdAsync(dto.CategoryId);
             if (category == null)
             {
+                _logger.LogWarning("Attempted to update product with ID {ProductId} to non-existent category with ID {CategoryId}.", id, dto.CategoryId);
                 throw new KeyNotFoundException($"Category with ID {dto.CategoryId} does not exist.");
             }
 

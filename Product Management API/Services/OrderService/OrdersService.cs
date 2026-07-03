@@ -10,6 +10,8 @@ namespace Product_Management_API.Services.OrderService
         private readonly IUnitOfWork _unitOfWork;
         private readonly ILogger<OrdersService> _logger;
         private readonly IMapper _mapper;
+        public List<OrderItems> OrderItems { get; set; } = new List<OrderItems>();
+        public decimal TotalAmmount { get; set; } = 0;
 
         public OrdersService(IUnitOfWork unitOfWork
                             ,ILogger<OrdersService> logger
@@ -21,9 +23,10 @@ namespace Product_Management_API.Services.OrderService
         }
         public async Task<OrdersResponseDto> CreateOrderAsync(OrdersCreateDto dto)
         {
-            var order = await _unitOfWork.Orders.GetOrderByIdAsync(dto.CustomerId);
-            if (order == null)
+            var customer = await _unitOfWork.Customer.GetByIdAsync(dto.CustomerId);
+            if (customer == null)
             {
+                _logger.LogWarning("Attempted to create order for non-existent customer with ID {CustomerId}.", dto.CustomerId);
                 throw new KeyNotFoundException($"Customer with ID {dto.CustomerId} does not exist.");
             }
 
@@ -33,7 +36,7 @@ namespace Product_Management_API.Services.OrderService
                 CustomerId = dto.CustomerId,
                 ShippingAddress = dto.ShippingAddress,
                 OrderDate = DateTime.UtcNow,
-                TotalAmount = 0,
+                TotalAmount = TotalAmmount,
                 OrderStatus = "Pending"
             };
 
@@ -48,6 +51,7 @@ namespace Product_Management_API.Services.OrderService
             var order = await _unitOfWork.Orders.GetOrderByIdAsync(id);
             if (order == null)
             {
+                _logger.LogInformation("Attempted to delete non-existent order with ID {id}.", id);
                 throw new KeyNotFoundException($"Order with ID {id} does not exist.");
             }
 
@@ -72,6 +76,7 @@ namespace Product_Management_API.Services.OrderService
             var order = await _unitOfWork.Orders.GetOrderByIdAsync(id);
             if (order == null)
             {
+                _logger.LogInformation("Attempted to retrieve non-existent order with ID {id}.", id);
                 throw new KeyNotFoundException($"Order with ID {id} does not exist.");
             }
 
@@ -84,6 +89,7 @@ namespace Product_Management_API.Services.OrderService
             var order = await _unitOfWork.Orders.GetOrderByIdAsync(id);
             if (order == null)
             {
+                _logger.LogInformation("Attempted to update non-existent order with ID {id}.", id);
                 throw new KeyNotFoundException($"Order with ID {id} does not exist.");
             }
 
