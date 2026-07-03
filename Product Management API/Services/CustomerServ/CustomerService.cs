@@ -53,6 +53,7 @@ namespace Product_Management_API.Services.CustomerServ
 
             if (customer == null)
             {
+                _logger.LogWarning("Customer with ID {CustomerId} not found.", id);
                 throw new KeyNotFoundException($"Customer with ID {id} not found.");
             }
             _logger.LogInformation("Retrieved customer with ID {CustomerId} from the database.", id);
@@ -65,6 +66,7 @@ namespace Product_Management_API.Services.CustomerServ
             var customer = await _unitOfWork.Customer.GetByIdAsync(id);
             if (customer == null)
             {
+                _logger.LogWarning("Customer with ID {CustomerId} not found for deletion.", id);
                 throw new KeyNotFoundException($"Customer with ID {id} not found.");
             }
             _unitOfWork.Customer.Delete(customer);
@@ -78,6 +80,7 @@ namespace Product_Management_API.Services.CustomerServ
 
             if(customer == null)
             {
+                _logger.LogWarning("Customer with ID {CustomerId} not found for update.", id);
                 throw new KeyNotFoundException($"Customer with ID {id} not found.");
             }
 

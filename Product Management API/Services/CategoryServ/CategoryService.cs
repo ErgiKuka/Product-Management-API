@@ -40,6 +40,7 @@ namespace Product_Management_API.Services.CategoryServ
             var category = await _unitOfWork.Category.GetByIdAsync(id);
             if (category == null)
             {
+                _logger.LogWarning("Attempted to delete non-existent category with ID: {CategoryId}", id);
                 throw new KeyNotFoundException($"Category with ID {id} does not exist.");
             }
             _unitOfWork.Category.Delete(category);
@@ -60,6 +61,7 @@ namespace Product_Management_API.Services.CategoryServ
             var category = await _unitOfWork.Category.GetByIdAsync(id);
             if (category == null)
             {
+                _logger.LogWarning("Attempted to retrieve non-existent category with ID: {CategoryId}", id);
                 throw new KeyNotFoundException($"Category with ID {id} does not exist.");
             }
             _logger.LogInformation("Category retrieved with ID: {CategoryId}", id);
@@ -72,6 +74,7 @@ namespace Product_Management_API.Services.CategoryServ
             var category = await _unitOfWork.Category.GetByIdAsync(id);
             if (category == null)
             {
+                _logger.LogWarning("Attempted to update non-existent category with ID: {CategoryId}", id);
                 throw new KeyNotFoundException($"Category with ID {id} does not exist.");
             }
             category.CategoryName = dto.CategoryName;
