@@ -55,5 +55,12 @@ namespace Product_Management_API.Repositories.OrdersRepo
         {
             _context.Orders.Update(orders);
         }
+
+        public async Task<List<OrderItems>> GetOrderItemsByProductIdAsync(int productId)
+        {
+            return await _context.OrderItems.Include(o => o.Orders)
+                                            .Where(o => o.ProductId == productId)
+                                            .ToListAsync();
+        }
     }
 }
